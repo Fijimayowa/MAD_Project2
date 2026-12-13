@@ -1,17 +1,23 @@
-# my_app
+# BigFoot (starter build)
 
-A new Flutter project.
+## Setup
+1. `flutter create --project-name bigfoot .` then delete `test/widget_test.dart`
+2. `flutter pub add firebase_core firebase_auth cloud_firestore`
+3. `flutterfire configure`, then add `- assets/images/` under `flutter:` > `assets:` in `pubspec.yaml`
+4. In the Firebase console, enable Email/Password and Google sign-in (Android needs your SHA-1).
+5. `flutter test`, then `flutter run`
 
-## Getting Started
+## Backend
+Run `firebase init` for Firestore and Functions. Do NOT overwrite `firestore.rules` or
+`functions/index.js`. Then `firebase deploy`.
 
-This project is a starting point for a Flutter application.
+## Status
+Started: email, Google and reset sign-in; risk screen on simulated data; rules; 3 functions.
+Not built: GPS recorder, trails, journal, reports UI, quests, Storage, FCM, Remote Config,
+Analytics, Crashlytics, role-based access, account deletion.
+Risk weights are hand-picked placeholders, not a trained model. No evaluation has been run.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Image credits
+Images in `assets/images` are Grand Theft Auto V screenshots and a fan-made map (hikers image
+watermarked iGTA5.com). Game content belongs to Rockstar Games. Unofficial class project, not
+affiliated with or endorsed by Rockstar.

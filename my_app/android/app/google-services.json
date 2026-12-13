@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "390253438980",
+    "project_id": "bigfoot-femi-2026",
+    "storage_bucket": "bigfoot-femi-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:390253438980:android:f0dcedfc63789bf8b46d51",
+        "android_client_info": {
+          "package_name": "com.example.my_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmZNJegJQLQKwBK6G1ynSzzdG69b3dvRQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

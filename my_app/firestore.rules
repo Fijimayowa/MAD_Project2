@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    match /users/{uid} {
+      allow read, delete: if me(uid);
+      allow create: if me(uid) && !('stats' in request.resource.data);
+      allow update: if me(uid) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['stats']);
+      match /hikes/{id} { allow read, write: if me(uid); }
+      match /journal/{id} { allow read, write: if me(uid); }
+      match /savedTrails/{id} { allow read, write: if me(uid); }
+      match /quests/{id} { allow read: if me(uid); }
+    }
+    match /trails/{trailId} {
+      allow read: if signedIn();
+      match /reports/{reportId} {
+        allow read: if signedIn();
+        match /flags/{uid} {
+          allow create: if me(uid) && get(/databases/$(db)/documents/trails/$(trailId)/reports/$(reportId)).data.authorUid != uid;
+        }
+      }
+    }
+  }
+}
