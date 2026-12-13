@@ -21,5 +21,5 @@ void main() {
       assess(RiskInput(hazardReports: 3, fetchedAt: now), now).level,
       Risk.high,
     );
-  });
+  })
 }
